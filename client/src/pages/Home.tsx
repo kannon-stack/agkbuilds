@@ -1,15 +1,27 @@
-import { ArrowRight, Check, Cpu, Globe, HardDrive, Lock, Mail, SlidersHorizontal, Wrench } from "lucide-react";
+import { ArrowRight, Check, Cpu, Globe, HardDrive, Lock, Mail, Phone, SlidersHorizontal, Wrench } from "lucide-react";
 import { AsciiEye, AsciiFlames, AsciiLogo, HatchBars, RuleLine, SparkleDivider } from "@/components/Ascii";
 import { QuoteForm } from "@/components/QuoteForm";
-import { CONTACT_EMAIL } from "@/lib/quote";
+import { CONTACT_EMAIL, CONTACT_PHONE, phoneDigits } from "@/lib/quote";
+import { STARTER_PRICES } from "@/lib/pricing";
 import { BASE_FLAMES, HERO_FLAMES } from "@/lib/asciiArt";
 
 const navLinks = [
   { href: "#services", label: "Services" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#builds", label: "Builds" },
   { href: "#process", label: "Process" },
   { href: "#community", label: "Community" },
 ];
+
+/** Renders only when a number has been set in lib/quote.ts. */
+function PhoneLink({ className }: { className: string }) {
+  if (!CONTACT_PHONE) return null;
+  return (
+    <a className={className} href={`tel:${phoneDigits(CONTACT_PHONE)}`}>
+      <Phone size={18} aria-hidden="true" /> Call or text {CONTACT_PHONE}
+    </a>
+  );
+}
 
 const facts = [
   { label: "Local", text: "Based in San Antonio, Texas." },
@@ -71,6 +83,7 @@ function Home() {
               <p className="hero-intro">AGKBuilds is a San Antonio shop for computer repair, custom PC builds, data recovery, and the tech problems that come with them.</p>
               <div className="hero-actions">
                 <a className="btn btn-primary btn-lg" href="#quote">Request a quote <ArrowRight size={18} aria-hidden="true" /></a>
+                <PhoneLink className="mail-link" />
                 <a className="mail-link" href={`mailto:${CONTACT_EMAIL}`}><Mail size={18} aria-hidden="true" /> {CONTACT_EMAIL}</a>
               </div>
             </div>
@@ -112,6 +125,23 @@ function Home() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="pricing">
+          <div className="wrap section-tall">
+            <p className="kicker">Starter prices</p>
+            <h2>Clear prices before work starts.</h2>
+            <div className="service-grid">
+              {STARTER_PRICES.map(({ title, from, text }) => (
+                <article className="card" key={title}>
+                  <p className="price"><span className="price-from">from</span> {from}</p>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="lead price-note">The final price depends on the machine and the parts. You approve the quote before anything is done. Repairs, data recovery and custom builds are quoted after a diagnosis.</p>
           </div>
         </section>
 
@@ -164,11 +194,11 @@ function Home() {
             <div className="community-copy">
               <p className="kicker">Community</p>
               <h2>Hang out on Discord.</h2>
-              <p className="lead">The community lives on Discord. See who is online, jump in, and ask a question about builds, repairs, or anything in between.</p>
+              <p className="lead">Ask a question about builds, repairs, or anything in between.</p>
             </div>
             <div className="discord-frame">
-              <p className="frame-label">Discord · live</p>
-              <iframe className="discord-widget" title="Discord server widget" src="https://discord.com/widget?id=1214174485444296764&theme=dark" width="350" height="500" loading="lazy" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" />
+              <p className="frame-label">Discord</p>
+              <a className="btn btn-secondary btn-lg" href="https://discord.com/invite/wKRajBr3" target="_blank" rel="noopener noreferrer">Join the Discord <ArrowRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
@@ -181,6 +211,7 @@ function Home() {
               <p className="kicker">Contact</p>
               <h2 className="quote-title">Need a fix?<br /><span className="accent">Request a quote.</span></h2>
               <p className="lead">Tell us what is going on and we will get back to you with a plain answer and a price. Prefer email? Write to us directly.</p>
+              <PhoneLink className="mail-link mail-link-lg" />
               <a className="mail-link mail-link-lg" href={`mailto:${CONTACT_EMAIL}`}><Mail size={20} aria-hidden="true" /> {CONTACT_EMAIL}</a>
             </div>
             <QuoteForm />

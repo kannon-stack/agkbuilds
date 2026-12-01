@@ -1,5 +1,16 @@
 export const CONTACT_EMAIL = "agkbuilds@gmail.com";
 
+/**
+ * A number for calls and texts, for example "210-555-0123". It is not shown anywhere on
+ * the site until this is filled in.
+ */
+export const CONTACT_PHONE = "";
+
+/** Digits only, for tel: and sms: links. */
+export function phoneDigits(phone: string) {
+  return phone.replace(/\D/g, "");
+}
+
 export type QuoteRequest = {
   name: string;
   email: string;
