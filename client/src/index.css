@@ -71,6 +71,9 @@ body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); f
 .photo-hero img { object-position: 50% 42%; }
 .photo-build { aspect-ratio: 3 / 2; }
 .photo-build img { object-position: 50% 70%; }
+.photo-handheld { aspect-ratio: 2 / 3; max-width: 480px; }
+.photo-wide { aspect-ratio: 1600 / 812; margin-top: 40px; }
+.software { padding-top: 0; }
 
 /* ---- Facts ---- */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 32px; padding: 28px 0; }
