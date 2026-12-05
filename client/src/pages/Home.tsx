@@ -7,6 +7,7 @@ import { BASE_FLAMES, HERO_FLAMES } from "@/lib/asciiArt";
 const navLinks = [
   { href: "#services", label: "Services" },
   { href: "#builds", label: "Builds" },
+  { href: "#work", label: "Recent work" },
   { href: "#process", label: "Process" },
   { href: "#community", label: "Community" },
 ];
@@ -136,6 +137,33 @@ function Home() {
               </ul>
               <a className="btn btn-secondary" href="#quote">Ask about a build</a>
             </div>
+          </div>
+        </section>
+
+        <SparkleDivider />
+
+        <section id="work">
+          <div className="wrap section split">
+            <div className="col">
+              <figure className="photo photo-handheld">
+                <img src="/photos/handheld-repair.webp" alt="The inside of an R36S handheld game console with a clear purple shell, showing the circuit board, speaker and screen cable" width={1000} height={1462} loading="lazy" />
+                <figcaption>Screen repair · R36S handheld, back off</figcaption>
+              </figure>
+            </div>
+            <div className="col">
+              <p className="kicker">Recent work</p>
+              <h2>Screen repair on a handheld.</h2>
+              <p className="lead">A screen repair on an R36S handheld game console, shown with the back off and the board exposed.</p>
+            </div>
+          </div>
+          <div className="wrap section software">
+            <p className="kicker">Custom software</p>
+            <h2>Custom software, too.</h2>
+            <p className="lead">The same handheld runs a custom setup: ROCKNIX with a theme built around the AGKBuilds look, with system logos laid over an ASCII eye.</p>
+            <figure className="photo photo-wide">
+              <img src="/photos/handheld-software.webp" alt="Six screens from the handheld's custom theme: Capcom, Super Nintendo and Game Boy system screens over an ASCII eye, a game list, the main menu and the interface settings" width={1600} height={812} loading="lazy" />
+              <figcaption>Custom theme · ROCKNIX on the R36S</figcaption>
+            </figure>
           </div>
         </section>
 
