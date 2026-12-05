@@ -1,0 +1,57 @@
+{
+  "source": "https://hermes-agent.nousresearch.com/#install",
+  "captured": "2026-11-07",
+  "note": "Branding + images output of the Firecrawl scrape (confidence: overall 0.45, colors 0.61, buttons 0.29). Fonts are named as the page declares them; Aeonik Fono Pro is a TRIAL face.",
+  "branding": {
+    "colorScheme": "light",
+    "fonts": [
+      { "family": "Aeonik Fono Pro TRIAL", "role": "body" },
+      { "family": "Rules Gothic Condensed", "role": "heading" }
+    ],
+    "colors": {
+      "primary": "#0000F2",
+      "secondary": "#616191",
+      "accent": "#0000F2",
+      "background": "#F2F2F2",
+      "textPrimary": "#000091",
+      "link": "#0000F2"
+    },
+    "typography": {
+      "fontStacks": {
+        "heading": ["Rules Gothic Condensed", "Rules Variable", "sans-serif"],
+        "body": ["Aeonik Fono Pro TRIAL", "Rules Condensed", "Rules Variable", "sans-serif"]
+      },
+      "fontSizes": { "h1": "108px", "h2": "80px", "body": "11px" }
+    },
+    "spacing": { "baseUnit": 8, "borderRadius": "0px" },
+    "components": {
+      "buttonPrimary": { "background": "#0000F2", "textColor": "#F2F2F2", "borderRadius": "3px", "shadow": "none" },
+      "buttonSecondary": { "background": "#F2F2F2", "textColor": "#000091", "borderRadius": "3px", "shadow": "none" }
+    },
+    "personality": { "tone": "modern", "energy": "high", "targetAudience": "developers" },
+    "designSystem": { "framework": "tailwind", "componentLibrary": "shadcn" },
+    "themeColorMeta": "#0000f2"
+  },
+  "images": [
+    "assets/hermes-agent/hero.webp",
+    "assets/hermes-agent/platform-art.webp",
+    "assets/hermes-agent/desktop-preview.webp",
+    "assets/hermes-agent/feature-connect.webp",
+    "assets/hermes-agent/feature-memory.webp",
+    "assets/hermes-agent/feature-automation.webp",
+    "assets/hermes-agent/feature-delegate.webp",
+    "assets/hermes-agent/feature-search.webp",
+    "assets/hermes-agent/feature-sandbox.webp",
+    "assets/hermes-agent/portal-art.svg",
+    "assets/hermes-agent/features.svg",
+    "assets/hermes-agent/globe.svg",
+    "assets/hermes-agent/desktop.svg",
+    "assets/hermes-agent/cloud.svg",
+    "assets/hermes-agent/linux.svg",
+    "assets/hermes-agent/apple.svg",
+    "assets/hermes-agent/windows.svg",
+    "assets/nous-web/promotion/promo-banner-wing.svg",
+    "assets/nous-web/promotion/promo-banner-chevron.svg"
+  ],
+  "imagesBaseUrl": "https://web-assets.nousresearch.com/marketing/80a6b1a7becc8b947717934e1a02410b2a48850e/"
+}
