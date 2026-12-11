@@ -9,6 +9,9 @@ const needs = [
   "Locked out of my computer",
   "Website",
   "Cleanup or upgrade",
+  "AI tools or automation",
+  "One-on-one AI lessons",
+  "Free consultation",
   "Something else",
 ];
 

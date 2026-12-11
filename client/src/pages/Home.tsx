@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Cpu, Globe, HardDrive, Lock, Mail, SlidersHorizontal, Wrench } from "lucide-react";
+import { ArrowRight, Bot, Check, Cpu, Globe, GraduationCap, HardDrive, Lock, Mail, SlidersHorizontal, Workflow, Wrench } from "lucide-react";
 import { AsciiEye, AsciiFlames, AsciiLogo, HatchBars, RuleLine, SparkleDivider } from "@/components/Ascii";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CONTACT_EMAIL } from "@/lib/quote";
@@ -6,6 +6,7 @@ import { BASE_FLAMES, HERO_FLAMES } from "@/lib/asciiArt";
 
 const navLinks = [
   { href: "#services", label: "Services" },
+  { href: "#ai", label: "AI help" },
   { href: "#builds", label: "Builds" },
   { href: "#work", label: "Recent work" },
   { href: "#process", label: "Process" },
@@ -26,6 +27,12 @@ const services = [
   { icon: Lock, title: "Locked out?", text: "We help you get back into your own computer, where it can be done without losing your files. Proof of ownership required." },
   { icon: Globe, title: "Websites", text: "Clean, fast sites for small businesses: one clear page that explains what you do and how to reach you." },
   { icon: SlidersHorizontal, title: "Cleanup and upgrades", text: "Slow or cluttered machines cleaned up, plus SSD and RAM upgrades and new-PC setup with your files moved over." },
+];
+
+const aiServices = [
+  { icon: Workflow, title: "Automations for your business", text: "Repeat jobs like sorting email, following up with customers, or moving information between apps, set up to run on their own. You approve the plan before anything is set up." },
+  { icon: Bot, title: "AI tools and agents, set up for you", text: "Help picking the right AI tools and agents for your business, then setting them up to fit the way you already work." },
+  { icon: GraduationCap, title: "One-on-one AI lessons", text: "Learn how to get started earning with AI, one-on-one and at your own pace. Plain explanations, no hype." },
 ];
 
 const buildTypes = [
@@ -69,9 +76,10 @@ function Home() {
             <div className="col">
               <p className="kicker">San Antonio, TX</p>
               <h1>Tech trouble?<br /><span className="accent">We've got you.</span></h1>
-              <p className="hero-intro">AGKBuilds is a San Antonio shop for computer repair, custom PC builds, data recovery, and the tech problems that come with them.</p>
+              <p className="hero-intro">AGKBuilds is a San Antonio shop for computer repair, custom PC builds, data recovery, and AI tools that save small businesses time.</p>
               <div className="hero-actions">
                 <a className="btn btn-primary btn-lg" href="#quote">Request a quote <ArrowRight size={18} aria-hidden="true" /></a>
+                <a className="btn btn-secondary" href="#consult">Free consultation</a>
                 <a className="mail-link" href={`mailto:${CONTACT_EMAIL}`}><Mail size={18} aria-hidden="true" /> {CONTACT_EMAIL}</a>
               </div>
             </div>
@@ -112,6 +120,39 @@ function Home() {
                   <p>{text}</p>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <SparkleDivider />
+
+        <section id="ai">
+          <div className="wrap section-tall">
+            <p className="kicker">AI and automation</p>
+            <h2>AI that does the busywork.</h2>
+            <p className="lead">AGKBuilds also helps small businesses put AI to work. We find the repeat tasks eating up your week, set up tools to handle them, and show you how everything runs.</p>
+            <div className="service-grid">
+              {aiServices.map(({ icon: Icon, title, text }) => (
+                <article className="card" key={title}>
+                  <Icon size={30} strokeWidth={1.6} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="hero-actions">
+              <a className="btn btn-secondary" href="#quote">Ask about AI help</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="consult" className="band">
+          <div className="wrap section-tall">
+            <p className="kicker">Free consultation</p>
+            <h2>Not sure where to start? The first talk is free.</h2>
+            <p className="lead">Tell us about your business, your idea, or the computer giving you trouble, and we will talk through what would help. The consultation costs nothing and you are under no obligation. Rates stay affordable after that, and you approve any price before work starts.</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary btn-lg" href="#quote">Get a free consultation <ArrowRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
@@ -208,7 +249,7 @@ function Home() {
             <div className="quote-copy">
               <p className="kicker">Contact</p>
               <h2 className="quote-title">Need a fix?<br /><span className="accent">Request a quote.</span></h2>
-              <p className="lead">Tell us what is going on and we will get back to you with a plain answer and a price. Prefer email? Write to us directly.</p>
+              <p className="lead">Tell us what is going on and we will get back to you with a plain answer and a price. Asking about AI or automation? Your first consultation is free. Prefer email? Write to us directly.</p>
               <a className="mail-link mail-link-lg" href={`mailto:${CONTACT_EMAIL}`}><Mail size={20} aria-hidden="true" /> {CONTACT_EMAIL}</a>
             </div>
             <QuoteForm />
