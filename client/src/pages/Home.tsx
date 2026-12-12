@@ -1,7 +1,7 @@
 import { ArrowRight, Bot, Check, Cpu, Globe, GraduationCap, HardDrive, Lock, Mail, SlidersHorizontal, Workflow, Wrench } from "lucide-react";
 import { AsciiEye, AsciiFlames, AsciiLogo, HatchBars, RuleLine, SparkleDivider } from "@/components/Ascii";
 import { QuoteForm } from "@/components/QuoteForm";
-import { CONTACT_EMAIL } from "@/lib/quote";
+import { CONTACT_EMAIL, LESSONS_NEED, NEED_EVENT } from "@/lib/quote";
 import { BASE_FLAMES, HERO_FLAMES } from "@/lib/asciiArt";
 
 const navLinks = [
@@ -32,7 +32,13 @@ const services = [
 const aiServices = [
   { icon: Workflow, title: "Automations for your business", text: "Repeat jobs like sorting email, following up with customers, or moving information between apps, set up to run on their own. You approve the plan before anything is set up." },
   { icon: Bot, title: "AI tools and agents, set up for you", text: "Help picking the right AI tools and agents for your business, then setting them up to fit the way you already work." },
-  { icon: GraduationCap, title: "One-on-one AI lessons", text: "Learn how to get started earning with AI, one-on-one and at your own pace. Plain explanations, no hype." },
+  { icon: GraduationCap, title: "One-on-one AI lessons", text: "Learn to use AI for your business, and build your first website, one on one and at your own pace. Plain explanations, no hype." },
+];
+
+const lessonSteps = [
+  { title: "Free 20-minute call", text: "We talk about what you run or want to start, and whether lessons fit. No cost, no obligation." },
+  { title: "First session · $40", text: "60 minutes. You do the typing and leave with something you made." },
+  { title: "4-session website pack · $150", text: "Your website, live under your own accounts, and you know how to change it." },
 ];
 
 const buildTypes = [
@@ -142,6 +148,26 @@ function Home() {
             </div>
             <div className="hero-actions">
               <a className="btn btn-secondary" href="#quote">Ask about AI help</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="lessons" className="band">
+          <div className="wrap section-tall">
+            <p className="kicker">One-on-one AI lessons</p>
+            <h2>Start free, then go one session at a time.</h2>
+            <ol className="steps">
+              {lessonSteps.map((step, index) => (
+                <li key={step.title}>
+                  <p className="step-number">0{index + 1}</p>
+                  <h3>{step.title}</h3>
+                  <p className="step-text">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="lead">Extra single sessions are $45. Adults only, by video or in a public place. Pay by Cash App or Zelle before the session. Reschedule with 24 hours' notice; a missed session counts as used. If my connection or tools fail, we reschedule at no charge. Unused pack sessions are refunded at $37.50 each on request.</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary btn-lg" href="#quote" onClick={() => window.dispatchEvent(new CustomEvent(NEED_EVENT, { detail: LESSONS_NEED }))}>Book a free call <ArrowRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
