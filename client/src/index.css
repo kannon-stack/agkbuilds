@@ -52,6 +52,8 @@ body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); f
 .mail-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--control); font-size: 16px; line-height: 1; }
 .pg a.mail-link:hover, .pg a.footer-mail:hover { color: var(--signal); }
 .mail-link-lg { margin-top: 28px; gap: 12px; font-size: 18px; font-weight: 500; }
+.contact-links { display: flex; flex-direction: column; align-items: flex-start; }
+.contact-links .mail-link-lg + .mail-link-lg { margin-top: 12px; }
 
 /* ---- Masthead ---- */
 .masthead { padding: 28px clamp(16px, 4vw, 40px) 22px; }

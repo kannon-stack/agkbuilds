@@ -62,7 +62,7 @@ npx wrangler deploy
 
 ## Content guidelines
 
-- Contact is email and the quote form. No phone number.
+- Contact is phone, email and the quote form. The number lives in `client/src/lib/phone.ts`.
 - State only promises the business has confirmed. No made-up prices, hours, reviews or warranties.
 - Before adding a photo, blur serial numbers, barcodes and addresses, and remove its metadata.
 

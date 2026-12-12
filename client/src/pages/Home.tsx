@@ -1,4 +1,5 @@
-import { ArrowRight, Bot, Check, Cpu, Globe, GraduationCap, HardDrive, Lock, Mail, SlidersHorizontal, Workflow, Wrench } from "lucide-react";
+import { ArrowRight, Bot, Check, Cpu, Globe, GraduationCap, HardDrive, Lock, Mail, Phone, SlidersHorizontal, Workflow, Wrench } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/phone";
 import { AsciiEye, AsciiFlames, AsciiLogo, HatchBars, RuleLine, SparkleDivider } from "@/components/Ascii";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CONTACT_EMAIL } from "@/lib/quote";
@@ -80,6 +81,7 @@ function Home() {
               <div className="hero-actions">
                 <a className="btn btn-primary btn-lg" href="#quote">Request a quote <ArrowRight size={18} aria-hidden="true" /></a>
                 <a className="btn btn-secondary" href="#consult">Free consultation</a>
+                <a className="mail-link" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> {PHONE_DISPLAY}</a>
                 <a className="mail-link" href={`mailto:${CONTACT_EMAIL}`}><Mail size={18} aria-hidden="true" /> {CONTACT_EMAIL}</a>
               </div>
             </div>
@@ -249,8 +251,11 @@ function Home() {
             <div className="quote-copy">
               <p className="kicker">Contact</p>
               <h2 className="quote-title">Need a fix?<br /><span className="accent">Request a quote.</span></h2>
-              <p className="lead">Tell us what is going on and we will get back to you with a plain answer and a price. Asking about AI or automation? Your first consultation is free. Prefer email? Write to us directly.</p>
-              <a className="mail-link mail-link-lg" href={`mailto:${CONTACT_EMAIL}`}><Mail size={20} aria-hidden="true" /> {CONTACT_EMAIL}</a>
+              <p className="lead">Tell us what is going on and we will get back to you with a plain answer and a price. Asking about AI or automation? Your first consultation is free. Prefer to call or email? Reach us directly.</p>
+              <div className="contact-links">
+                <a className="mail-link mail-link-lg" href={PHONE_HREF}><Phone size={20} aria-hidden="true" /> {PHONE_DISPLAY}</a>
+                <a className="mail-link mail-link-lg" href={`mailto:${CONTACT_EMAIL}`}><Mail size={20} aria-hidden="true" /> {CONTACT_EMAIL}</a>
+              </div>
             </div>
             <QuoteForm />
           </div>
@@ -263,6 +268,7 @@ function Home() {
         <div className="wrap footer-row">
           <a href="#top" className="footer-mark">AGK<span className="accent">Builds</span></a>
           <p>San Antonio, TX · © {new Date().getFullYear()} AGKBuilds</p>
+          <a className="footer-mail" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           <a className="footer-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
       </footer>
