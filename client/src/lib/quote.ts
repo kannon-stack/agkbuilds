@@ -1,4 +1,15 @@
 export const CONTACT_EMAIL = "agkbuilds@gmail.com";
+export const LESSONS_NEED = "One-on-one AI lessons";
+/** Window event that picks the form's dropdown choice; its detail is the choice. */
+export const NEED_EVENT = "agk:need";
+
+const businessNeeds = [LESSONS_NEED, "Free consultation", "AI tools or automation", "Website"];
+
+export function detailsHint(need: string) {
+  return businessNeeds.includes(need)
+    ? "What you run or want to start, and what you want help with."
+    : "Device make and model, what it is doing, and when it started.";
+}
 
 export type QuoteRequest = {
   name: string;
