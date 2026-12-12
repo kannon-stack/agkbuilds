@@ -1,40 +1,70 @@
-# AGKBUILDS
+# AGKBuilds
 
-Source for Dylan Borgen's AGKBUILDS work (San Antonio, TX). This repo holds two projects:
+The website for AGKBuilds, a computer repair and custom PC build business in San Antonio, Texas, with AI and automation help for small businesses.
 
-| Path | What it is |
+Live at [agkbuilds.net](https://agkbuilds.net).
+
+## What's on the site
+
+One page, top to bottom:
+
+- Introduction with "Request a quote" and "Free consultation" buttons
+- Services: computer repair, custom PC builds, data recovery, lockout help, websites, cleanup and upgrades
+- AI and automation: business automations, AI tool setup, one-on-one lessons
+- Free consultation
+- Custom builds
+- Recent work
+- How it works, in three steps
+- Discord community
+- Quote request form
+
+The site is static and has no mail server. Submitting the quote form opens an email draft in the visitor's own app, addressed to agkbuilds@gmail.com.
+
+## Built with
+
+React 19, Vite, Tailwind CSS 4, wouter and lucide-react, hosted as static assets on a Cloudflare Worker.
+
+## Where things live
+
+| Path | What it holds |
 |---|---|
-| `client/`, `server/`, `shared/`, `drizzle/` | The AGKBUILDS portfolio site, built from a React 19 + Vite + Tailwind starter with an Express / tRPC / Drizzle backend. The portfolio itself only needs the static build (see [plan.md](plan.md)); the published site is maintained in [kannon-stack/kannon.github.io](https://github.com/kannon-stack/kannon.github.io). |
-| [`hermes-desktop/`](hermes-desktop/README.md) | **Talaria**, an Electron AI chat desktop app (working title): streaming chat, any OpenAI-compatible provider, tools with approvals, MCP servers, memory, skills and themes. It has its own README, tests and release workflow. |
+| `client/src/pages/Home.tsx` | Page sections and text |
+| `client/src/index.css` | Colors, layout and styling |
+| `client/src/components/Ascii.tsx` | ASCII logo, flames, borders and eye backdrop |
+| `client/src/lib/asciiArt.ts` | The ASCII art itself |
+| `client/src/components/QuoteForm.tsx` | Quote form and its choices |
+| `client/src/lib/quote.ts` | Contact email and email draft text |
+| `client/public/photos/` | Site photos (WebP) |
+| `client/index.html` | Page title and description |
+| `wrangler.jsonc` | Cloudflare Worker and domain settings |
 
-## Site: develop and build
+## Run it locally
 
-The project uses `pnpm` (see `packageManager` in `package.json`).
+Requires [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
-pnpm dev            # full server (Express + tRPC) with hot reload; honors PORT
-pnpm dev:static     # Vite only, no backend (PORT defaults to 3000)
-pnpm build:static   # static production build (vite build)
-pnpm build          # static build plus bundled server in dist/
-pnpm start          # run the production server from dist/index.js
-pnpm check          # type check (tsc --noEmit)
-pnpm test           # vitest
-pnpm db:migrate     # apply checked-in Drizzle migrations
-pnpm db:push        # generate and apply new schema changes
-pnpm format         # prettier --write .
+pnpm exec vite          # local preview with hot reload
+pnpm build:static       # production build into dist/public
+pnpm check              # type check
 ```
 
-Server-side code lives in `server/` (`routers.ts`, `db.ts`, `storage.ts`, `_core/`). Keep private keys server-side; `server/_core/publicConfig.ts` exposes only the named public runtime values.
+## Deploy
 
-## Talaria: develop and release
+Merging to `main` publishes the site. Cloudflare Workers Builds builds it and deploys it to agkbuilds.net and www.agkbuilds.net. The build can take several minutes to start.
 
-See [`hermes-desktop/README.md`](hermes-desktop/README.md) for install, build, test and release instructions, and [`hermes-desktop/DESIGN.md`](hermes-desktop/DESIGN.md) for architecture decisions.
+To deploy by hand (needs access to the Cloudflare account):
 
-## More docs
+```bash
+pnpm build:static
+npx wrangler deploy
+```
 
-- [plan.md](plan.md): design direction and implementation plan for the portfolio.
-- [TODO.md](TODO.md): implementation outcomes and status.
+## Content guidelines
+
+- Contact is email and the quote form. No phone number.
+- State only promises the business has confirmed. No made-up prices, hours, reviews or warranties.
+- Before adding a photo, blur serial numbers, barcodes and addresses, and remove its metadata.
 
 ## License
 
