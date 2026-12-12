@@ -44,7 +44,7 @@ Requires [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
-pnpm exec vite          # local preview with hot reload
+pnpm dev                # local preview with hot reload
 pnpm build:static       # production build into dist/public
 pnpm check              # type check
 ```
