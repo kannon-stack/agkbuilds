@@ -11,6 +11,7 @@ One page, top to bottom:
 - Introduction with "Request a quote" and "Free consultation" buttons
 - Services: computer repair, custom PC builds, data recovery, lockout help, websites, cleanup and upgrades
 - AI and automation: business automations, AI tool setup, one-on-one lessons
+- One-on-one AI lessons: steps, prices and terms, with a "Book a free call" button
 - Free consultation
 - Custom builds
 - Recent work

@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Mail } from "lucide-react";
-import { CONTACT_EMAIL, quoteBody, quoteMailto, type QuoteRequest } from "@/lib/quote";
+import { CONTACT_EMAIL, LESSONS_NEED, NEED_EVENT, detailsHint, quoteBody, quoteMailto, type QuoteRequest } from "@/lib/quote";
 
 const needs = [
   "Computer repair",
@@ -10,7 +10,7 @@ const needs = [
   "Website",
   "Cleanup or upgrade",
   "AI tools or automation",
-  "One-on-one AI lessons",
+  LESSONS_NEED,
   "Free consultation",
   "Something else",
 ];
@@ -25,6 +25,15 @@ export function QuoteForm() {
   const [request, setRequest] = useState<QuoteRequest>(empty);
   const [drafted, setDrafted] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+
+  useEffect(() => {
+    const pick = (event: Event) => {
+      setRequest((current) => ({ ...current, device: (event as CustomEvent<string>).detail }));
+      setDrafted(false);
+    };
+    window.addEventListener(NEED_EVENT, pick);
+    return () => window.removeEventListener(NEED_EVENT, pick);
+  }, []);
 
   const field = (key: keyof QuoteRequest) => ({
     id: `q-${key}`,
@@ -85,7 +94,7 @@ export function QuoteForm() {
             </select>
           </label>
           <label htmlFor="q-details">What is going on?
-            <textarea className="fld" required maxLength={1200} placeholder="Device make and model, what it is doing, and when it started." {...field("details")} />
+            <textarea className="fld" required maxLength={1200} placeholder={detailsHint(request.device)} {...field("details")} />
           </label>
           <label htmlFor="q-reach">Best way to reach you (optional)
             <input className="fld" type="text" maxLength={120} placeholder="Email is fine, or tell us a good time" {...field("reach")} />
